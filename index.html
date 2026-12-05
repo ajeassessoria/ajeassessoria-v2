@@ -8,6 +8,7 @@
 <meta name="description" content="Contabilidade e assessoria para transportadoras, armazéns, terminais e agentes de carga. Santos/SP e Guaxupé/MG.">
 <link rel="icon" href="assets/logo-aje.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -68,7 +69,7 @@ button{font-family:inherit;cursor:pointer}
 .cartao span{font-size:14px;font-weight:500;line-height:1.55;color:rgba(255,255,255,.78)}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){.faixa{animation:none}html{scroll-behavior:auto}}
-@media (max-width:700px){.relogio{display:none}}
+@media (max-width:1250px){.relogio{display:none}}
 </style>
 </head>
 <body>
@@ -79,13 +80,7 @@ html{scroll-behavior:smooth}
 
   <header class="topo">
     <a href="#topo" class="marca"><img src="assets/logo-aje-branca.png" alt="AJE Assessoria" width="172" height="50"></a>
-    <nav class="menu">
-      <a href="#operacao">Sua operação</a>
-      <a href="#plataforma">Plataforma</a>
-      <a href="#rota">Como começa</a>
-      <a href="https://keeper.ajeassessoria.com.br" class="area">Área do cliente</a>
-      <span class="relogio" id="relogio"></span>
-    </nav>
+    <nav class="menu s-menu" aria-label="Principal"><a href="#operacao">Segmentos</a><a href="cbs-2027.html">CBS 2027</a><a href="plataforma.html">Plataforma</a><a href="servicos.html">Serviços</a><a href="quem-somos.html">Quem somos</a><a href="trabalhe-conosco.html">Trabalhe conosco</a><a href="contato.html">Contato</a><a href="https://keeper.ajeassessoria.com.br" class="area">Área do cliente</a><span class="relogio" id="relogio"></span></nav>
   </header>
 
   <section class="miolo">
@@ -149,6 +144,7 @@ html{scroll-behavior:smooth}
 <div id="abas" class="abas"></div>
 
 <div id="cartoes" class="cartoes"></div>
+<a id="linkSegmento" class="s-link" href="transportadora.html" style="align-self:flex-start">Abrir a página do segmento</a>
 
 <a href="https://wa.me/5513997340110" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #03a65a; color: #001447; font-size: 15px; font-weight: 800">Fiquei sem resposta. Quero falar com a AJE</a>
 </div>
@@ -248,25 +244,28 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<footer style="background: #001447">
-<div style="max-width: 1240px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; font-size: 13px; font-weight: 500; line-height: 1.7; color: rgba(255,255,255,.78)">
-<div style="display: flex; flex-direction: column">
-<img src="assets/logo-aje-branca.png" alt="AJE Assessoria" width="150" height="44" style="margin-bottom: 12px">
-<span>Av. Ana Costa, 146, 16º andar, sala 1604</span>
-<span>Vila Mathias, Santos/SP</span>
-<span>Filial em Guaxupé/MG</span>
-</div>
-<div style="display: flex; flex-direction: column">
-<span>Segunda a sexta, das 8h às 17h30</span>
-<a href="mailto:contato@ajeassessoria.com.br" style="min-height: 44px; display: inline-flex; align-items: center">contato@ajeassessoria.com.br</a>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 20px; font-size: 14px; font-weight: 800">
-<span style="color: #fff">Qualidade</span>
-<span style="color: #03a65a">Logística</span>
-<span style="color: #fff">Liderança</span>
-<span style="color: #03a65a">Eficiência</span>
-</div>
-</div>
+<footer class="s-rodape">
+  <div class="s-faixa s-rodape-grade">
+    <div>
+      <img src="assets/logo-aje-branca.png" alt="AJE Assessoria" width="150" height="44">
+      <p>Av. Ana Costa, 146, 16º andar, sala 1604<br>Vila Mathias, Santos/SP<br>Filial em Guaxupé/MG</p>
+      <p>Segunda a sexta, das 8h às 17h30<br>Estacionamento no local</p>
+    </div>
+    <div><strong>Segmentos</strong><a href="transportadora.html">Transporte rodoviário de cargas</a><a href="armazem-terminal.html">Armazém geral e terminal</a><a href="agenciamento.html">Agenciamento de carga e marítimo</a><a href="holding.html">Holding</a></div>
+    <div><strong>O escritório</strong><a href="index.html">Início</a><a href="cbs-2027.html">CBS 2027</a><a href="plataforma.html">Plataforma</a><a href="servicos.html">Serviços</a><a href="quem-somos.html">Quem somos</a><a href="trabalhe-conosco.html">Trabalhe conosco</a><a href="contato.html">Contato</a></div>
+    <div><strong>Fale com a AJE</strong>
+      <a href="https://wa.me/5513997340110">Comercial: (13) 99734-0110</a>
+      <a href="https://wa.me/5513997314676">Atendimento: (13) 99731-4676</a>
+      <a href="mailto:contato@ajeassessoria.com.br">contato@ajeassessoria.com.br</a>
+      <a href="https://www.instagram.com/ajeassessoria/">Instagram</a>
+      <a href="https://www.linkedin.com/company/aje-assessoria/">LinkedIn</a>
+      <a href="https://www.facebook.com/ajeassessoria/">Facebook</a>
+    </div>
+  </div>
+  <div class="s-faixa s-rodape-fim">
+    <span class="s-pilares"><b>Qualidade</b><i>Logística</i><b>Liderança</b><i>Eficiência</i></span>
+    <span>© 2026 AJE Assessoria · <a href="https://ajeassessoria.com.br/politica-de-privacidade/">Política de privacidade</a></span>
+  </div>
 </footer>
 
 <script>
@@ -301,6 +300,9 @@ function desenharAbas() {
     b.addEventListener('click', function () { abaAtiva = k; desenharAbas(); });
     abas.appendChild(b);
   });
+  var paginas = { trc: 'transportadora.html', arm: 'armazem-terminal.html', age: 'agenciamento.html', hol: 'holding.html' };
+  var ls = document.getElementById('linkSegmento');
+  if (ls) { ls.href = paginas[abaAtiva]; ls.textContent = 'Abrir a página de ' + SEGMENTOS[abaAtiva].nome; }
   SEGMENTOS[abaAtiva].perguntas.forEach(function (p, i) {
     var c = document.createElement('div'); c.className = 'cartao';
     var n = document.createElement('b'); n.textContent = '0' + (i + 1);
@@ -443,5 +445,6 @@ atualizarRelogio();
 setInterval(atualizarRelogio, 1000);
 mostrarCena(0);
 </script>
+<script src="assets/site.js"></script>
 </body>
 </html>
