@@ -123,3 +123,12 @@ h3{margin:0;font-size:20px;font-weight:800;line-height:1.25}
   .s-botao{font-size:14px;padding:14px 22px}
   .s-rota>div{padding-bottom:22px}
 }
+.s-servicos{display:flex;flex-direction:column;width:100%;border-top:1px solid #d9deea}
+.s-servico{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:36px 0;border-bottom:1px solid #d9deea}
+.s-servico>b{font-size:34px;font-weight:900;line-height:1;color:#03a65a;letter-spacing:-.03em}
+.s-servico>div{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.s-servico h3{font-size:clamp(20px,2vw,28px);font-weight:800;line-height:1.15;letter-spacing:-.01em;max-width:820px}
+.s-servico p{margin:0;max-width:860px;font-size:16px;font-weight:500;line-height:1.65;color:#33416b}
+.s-escuro-sec.s-sem-topo{padding-top:0}
+.s-duas>ul{min-width:0}
+@media (max-width:600px){.s-servico{grid-template-columns:1fr;gap:10px;padding:28px 0}.s-servico>b{font-size:26px}}
