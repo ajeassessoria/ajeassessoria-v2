@@ -458,7 +458,7 @@
   }
   medir(); window.addEventListener('resize', medir);
 
-  var alvoP = 0, p = 0, mx = 9, my = 9, amx = 9, amy = 9, rx = 0, ry = 0, arx = 0, ary = 0, entrada = calmo ? 0 : 1, t0 = performance.now(), ativo = -1, visivel = true;
+  var alvoP = 0, p = 0, mx = 9, my = 9, amx = 9, amy = 9, rx = 0, ry = 0, arx = 0, ary = 0, entrada = calmo ? 0 : 1, t0 = performance.now(), ultimo = performance.now(), ativo = -1, visivel = true;
   function rolar() {
     var r = sec.getBoundingClientRect(), curso = r.height - window.innerHeight;
     alvoP = Math.min(1, Math.max(0, -r.top / Math.max(1, curso))) * 3;
@@ -477,13 +477,15 @@
   function quadroAnim(agora) {
     requestAnimationFrame(quadroAnim);
     if (!visivel) return;
-    var t = (agora - t0) / 1000;
-    p += (alvoP - p) * 0.085;
+    var t = (agora - t0) / 1000, dt = Math.min(0.25, Math.max(0.001, (agora - ultimo) / 1000)); ultimo = agora;
+    // tudo por tempo, nao por quadro: em aparelho lento a cena monta no mesmo prazo
+    p += (alvoP - p) * (1 - Math.exp(-dt * 5.5));
     var i = Math.min(2, Math.floor(p)), f = suave(0.28, 0.72, p - i);
     var w = [0, 0, 0, 0]; w[i] = 1 - f; w[i + 1] = f;
-    entrada += (0 - entrada) * 0.05;
+    if (!calmo) { var e1 = Math.min(1, t / 2.2); entrada = Math.pow(1 - e1, 3); }
     var estouro = Math.sin(Math.PI * f) * 0.62 + entrada * 2.2;
-    amx += (mx - amx) * 0.12; amy += (my - amy) * 0.12; arx += (rx - arx) * 0.05; ary += (ry - ary) * 0.05;
+    var k1 = 1 - Math.exp(-dt * 8), k2 = 1 - Math.exp(-dt * 3.2);
+    amx += (mx - amx) * k1; amy += (my - amy) * k1; arx += (rx - arx) * k2; ary += (ry - ary) * k2;
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform4f(U.uW, w[0], w[1], w[2], w[3]); gl.uniform1f(U.uBurst, estouro); gl.uniform1f(U.uTime, t);
     gl.uniform1f(U.uAspect, aspecto); gl.uniform1f(U.uScale, escala); gl.uniform1f(U.uPx, dpr * (pequeno ? 2.0 : 2.1));
