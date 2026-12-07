@@ -1,5 +1,7 @@
 // Comportamentos comuns: menu no celular, ponto de partida dos filmes e contagem para a CBS.
 (function () {
+  var T = window.ajeT || function (x) { return x; };
+  if (window.ajeTraduzir) window.ajeTraduzir();
   // Tema pela hora de quem visita, com um seletor discreto para ver as tres versoes.
   var raiz = document.documentElement;
   function temaDaHora() { var h = new Date().getHours(); return h >= 5 && h < 12 ? 'manha' : (h < 18 && h >= 12 ? 'tarde' : 'noite'); }
@@ -16,7 +18,7 @@
   setInterval(function () { if (escolhaTema === 'auto') aplicarTema('auto'); }, 60000);
   var caixaTema = document.createElement('div'); caixaTema.className = 's-tema'; caixaTema.setAttribute('role', 'group'); caixaTema.setAttribute('aria-label', 'Tema do site');
   [['auto', 'Auto'], ['manha', 'Manhã'], ['tarde', 'Tarde'], ['noite', 'Noite']].forEach(function (o) {
-    var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = o[1]; bt.setAttribute('aria-pressed', escolhaTema === o[0] ? 'true' : 'false');
+    var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = T(o[1]); bt.setAttribute('aria-pressed', escolhaTema === o[0] ? 'true' : 'false');
     bt.addEventListener('click', function () {
       escolhaTema = o[0]; try { localStorage.setItem('aje-tema', o[0]); } catch (e) {}
       Array.prototype.forEach.call(caixaTema.children, function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); });
@@ -28,14 +30,23 @@
   var menu = document.querySelector('.s-menu');
   if (menu) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 's-hamb'; b.textContent = 'Menu';
+    b.type = 'button'; b.className = 's-hamb'; b.textContent = T('Menu');
     b.setAttribute('aria-expanded', 'false');
     b.addEventListener('click', function () {
       var aberto = menu.classList.toggle('s-aberto');
       b.setAttribute('aria-expanded', aberto ? 'true' : 'false');
-      b.textContent = aberto ? 'Fechar' : 'Menu';
+      b.textContent = T(aberto ? 'Fechar' : 'Menu');
     });
     menu.parentNode.insertBefore(b, menu);
+    // idiomas no canto superior: portugues, ingles e espanhol
+    var idi = document.createElement('div'); idi.className = 's-idioma'; idi.setAttribute('role', 'group'); idi.setAttribute('aria-label', 'Idioma');
+    [['pt', 'PT', 'Português'], ['en', 'EN', 'English'], ['es', 'ES', 'Español']].forEach(function (o) {
+      var bi = document.createElement('button'); bi.type = 'button'; bi.textContent = o[1]; bi.title = o[2]; bi.setAttribute('aria-label', o[2]);
+      bi.setAttribute('aria-pressed', (window.ajeIdioma || 'pt') === o[0] ? 'true' : 'false');
+      bi.addEventListener('click', function () { if (window.ajeTrocarIdioma && (window.ajeIdioma || 'pt') !== o[0]) window.ajeTrocarIdioma(o[0]); });
+      idi.appendChild(bi);
+    });
+    menu.parentNode.insertBefore(idi, b);
   }
   Array.prototype.forEach.call(document.querySelectorAll('video[data-inicio]'), function (v) {
     var t = Number(v.getAttribute('data-inicio')) || 0;
@@ -78,8 +89,8 @@
     var h = Math.max(0, Math.floor(falta / 3600000) % 24), m = Math.max(0, Math.floor(falta / 60000) % 60);
     Array.prototype.forEach.call(document.querySelectorAll('[data-cbs]'), function (el) {
       var d = el.querySelector('[data-cbs-dias]'), t = el.querySelector('[data-cbs-texto]'), r = el.querySelector('[data-cbs-resto]');
-      if (falta > 0) { d.textContent = dias; t.textContent = dias === 1 ? 'dia para a CBS' : 'dias para a CBS'; r.textContent = h + ' h ' + m + ' min'; }
-      else { d.textContent = '0'; t.textContent = 'A CBS já está valendo'; r.textContent = 'desde 1º de janeiro de 2027'; }
+      if (falta > 0) { d.textContent = dias; t.textContent = T(dias === 1 ? 'dia para a CBS' : 'dias para a CBS'); r.textContent = h + ' h ' + m + ' min'; }
+      else { d.textContent = '0'; t.textContent = T('A CBS já está valendo'); r.textContent = T('desde 1º de janeiro de 2027'); }
     });
   }
   if (document.querySelector('[data-cbs]')) { conta(); setInterval(conta, 30000); }

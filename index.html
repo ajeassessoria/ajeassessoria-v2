@@ -338,6 +338,7 @@
     <span>© 2026 AJE Assessoria · <a href="https://ajeassessoria.com.br/politica-de-privacidade/">Política de privacidade</a></span>
   </div>
 </footer>
+<script src="assets/i18n.js"></script>
 <script src="assets/site.js"></script>
 <script>
 // Abertura em 3D: uma nuvem de particulas que forma caminhao, navio, guindaste de porto e o logo da AJE,
@@ -524,6 +525,7 @@ var FILME = [
   { hora: '23:00', fala: 'E a sua contabilidade, acompanha esse ritmo?', media: true, longa: true, filme: P + '31750578/13527288_1280_720_25fps.mp4', inicio: 1 }
 ];
 var ROTULO_PADRAO = 'Um dia de quem move carga';
+var calmoCedo = false;
 var SEGS = [
   { chave: 'trc', nome: 'Transportadora', titulo: 'Transporte rodoviário de cargas', pagina: 'transportadora.html', cena: 0, parada: 'Na estrada', perguntas: [
     ['Crédito de ICMS normal ou crédito outorgado: quem fez a conta dos dois para a sua frota?', 'A opção que parece automática nem sempre é a que deixa mais margem.'],
@@ -542,6 +544,10 @@ var SEGS = [
     ['A distribuição de lucros deste mês foi informada e conferida antes de sair?', 'Na AJE essa pergunta é feita a cada cliente, todo mês.'],
     ['Sua holding de imóveis próprios já sabe como fica a locação com a reforma?', 'Locação tem tratamento próprio. Vale simular antes de renovar contrato.']] }
 ];
+var T = window.ajeT || function (x) { return x; };
+FILME.forEach(function (c) { c.fala = T(c.fala); if (c.apoio) c.apoio = T(c.apoio); if (c.rotulo) c.rotulo = T(c.rotulo); });
+ROTULO_PADRAO = T(ROTULO_PADRAO);
+SEGS.forEach(function (g) { g.nome = T(g.nome); g.titulo = T(g.titulo); g.parada = T(g.parada); g.perguntas = g.perguntas.map(function (q) { return [T(q[0]), T(q[1])]; }); });
 var TEMPO = 3600, TEMPO_LONGO = 6200;
 var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $ = function (id) { return document.getElementById(id); };
@@ -574,7 +580,7 @@ FILME.forEach(function (cena, i) {
   var barra = document.createElement('button');
   barra.type = 'button'; barra.className = 'barra';
   barra.title = cena.hora + ' - ' + cena.fala;
-  barra.setAttribute('aria-label', 'Ir para a cena das ' + cena.hora + ': ' + cena.fala);
+  barra.setAttribute('aria-label', cena.hora + ': ' + cena.fala);
   var trilho = document.createElement('span'); trilho.appendChild(document.createElement('i')); barra.appendChild(trilho);
   barra.addEventListener('click', function () { irParaCena(i); });
   elBarras.appendChild(barra);
@@ -622,7 +628,7 @@ function escolher(i) {
   $('parada').textContent = s.parada;
   $('pergunta').textContent = s.perguntas[0][0];
   $('porque').textContent = s.perguntas[0][1];
-  $('irSegmento').href = s.pagina; $('irSegmento').textContent = 'Abrir a página de ' + s.nome.toLowerCase();
+  $('irSegmento').href = s.pagina; $('irSegmento').textContent = T('Abrir a página de') + ' ' + s.nome.toLowerCase();
   Array.prototype.forEach.call(elOpcoes.children, function (b, n) { b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
   Array.prototype.forEach.call(elBarras.children, function (barra) { barra.className = 'barra'; });
   abrirSeg(i, false);
@@ -650,7 +656,7 @@ SEGS.forEach(function (s, i) {
     t.textContent = p[0]; e.textContent = p[1]; d.appendChild(t); d.appendChild(e); grade.appendChild(d);
   });
   var pe = document.createElement('div'); pe.className = 'seg-pe';
-  var link = document.createElement('a'); link.className = 's-link'; link.href = s.pagina; link.textContent = 'Abrir a página de ' + s.nome.toLowerCase();
+  var link = document.createElement('a'); link.className = 's-link'; link.href = s.pagina; link.textContent = T('Abrir a página de') + ' ' + s.nome.toLowerCase();
   pe.appendChild(link); dentro.appendChild(grade); dentro.appendChild(pe); corpo.appendChild(dentro);
   item.appendChild(cab); item.appendChild(corpo); elSegs.appendChild(item);
   cab.addEventListener('click', function () { abrirSeg(i, true); });
@@ -720,12 +726,50 @@ if (bola && !calmo && window.matchMedia('(hover:hover) and (pointer:fine)').matc
   bola.addEventListener('mouseenter', function () { bola.style.transition = 'background .3s ease'; });
 }
 
+// O filme so roda enquanto esta na tela. Chegou nele, comeca pela primeira cena; saiu, para.
+var filmeRodando = false;
+function pararFilme() { filmeRodando = false; clearTimeout(relogioFilme); filmes.forEach(function (v) { try { v.pause(); } catch (e) {} }); Array.prototype.forEach.call(elBarras.children, function (b) { b.className = 'barra'; }); }
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.intersectionRatio >= 0.55 && !filmeRodando) { filmeRodando = true; if (escolhida === null) irParaCena(0); else { var v = filmes[noAr], pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); } }
+      else if (e.intersectionRatio < 0.15 && filmeRodando) { pararFilme(); }
+    });
+  }, { threshold: [0, 0.15, 0.55, 0.9] }).observe(quadro);
+} else { filmeRodando = true; mostrarCena(0); }
+
+// Encaixe da rolagem: quando a pessoa para de rolar, a pagina se ajeita na parte mais proxima
+// (cada forma da abertura, o filme inteiro na tela e o comeco de cada secao), sem ficar pelo meio.
+(function () {
+  var c3 = document.getElementById('c3'), espera = null, ajustando = false, ultimoToque = 0;
+  function alvos() {
+    var lista = [], vh = window.innerHeight, y0 = window.scrollY;
+    if (c3) { var topo = c3.getBoundingClientRect().top + y0, curso = c3.offsetHeight - vh; for (var k = 0; k < 4; k++) lista.push({ y: topo + curso * k / 3, forte: true, de: topo - 1, ate: topo + curso + 1 }); }
+    var rq = quadro.getBoundingClientRect(); lista.push({ y: rq.top + y0 - (vh - rq.height) / 2, forte: false });
+    Array.prototype.forEach.call(document.querySelectorAll('main > section:not(.c3):not(.filme-sec)'), function (sec) { lista.push({ y: sec.getBoundingClientRect().top + y0, forte: false }); });
+    return lista;
+  }
+  function encaixar() {
+    if (ajustando) return;
+    var y = window.scrollY, vh = window.innerHeight, melhor = null, dist = 1e9;
+    alvos().forEach(function (a) {
+      var d = Math.abs(a.y - y), dentro = a.forte && y >= a.de && y <= a.ate;
+      if ((dentro || d < vh * 0.3) && d < dist) { dist = d; melhor = a; }
+    });
+    if (!melhor || dist < 3) return;
+    var fim = Math.max(0, Math.min(melhor.y, document.documentElement.scrollHeight - vh));
+    ajustando = true; window.scrollTo({ top: fim, behavior: calmo ? 'auto' : 'smooth' });
+    setTimeout(function () { ajustando = false; }, 700);
+  }
+  window.addEventListener('scroll', function () { if (ajustando) return; clearTimeout(espera); espera = setTimeout(encaixar, Date.now() - ultimoToque < 400 ? 260 : 150); }, { passive: true });
+  window.addEventListener('touchmove', function () { ultimoToque = Date.now(); }, { passive: true });
+})();
+
 // Abertura: contagem curta com o logo, depois o filme entra. Nunca passa de 1,6 s.
 var pre = $('pre');
-function comecar() { pre.classList.add('pre-sai'); setTimeout(function () { pre.style.display = 'none'; }, 950); mostrarCena(0); }
-if (calmo || !pre) { mostrarCena(0); }
+function comecar() { pre.classList.add('pre-sai'); setTimeout(function () { pre.style.display = 'none'; }, 950); }
+if (calmo || !pre) { if (pre) pre.style.display = 'none'; }
 else {
-  carregar(filmes[1], 0);
   var n = 0, elN = $('preN'), elL = $('preL');
   var sobe = setInterval(function () {
     n = Math.min(100, n + 4 + Math.round(Math.random() * 5));
