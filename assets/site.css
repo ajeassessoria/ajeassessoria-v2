@@ -132,3 +132,7 @@ h3{margin:0;font-size:20px;font-weight:800;line-height:1.25}
 .s-escuro-sec.s-sem-topo{padding-top:0}
 .s-duas>ul{min-width:0}
 @media (max-width:600px){.s-servico{grid-template-columns:1fr;gap:10px;padding:28px 0}.s-servico>b{font-size:26px}}
+.s-sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;width:100%;margin-top:4px}
+.s-sub>div{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:14px;background:#f3f5fa}
+.s-sub strong{font-size:14px;font-weight:800;line-height:1.3;color:#001447}
+.s-sub span{font-size:13px;font-weight:500;line-height:1.55;color:#33416b}
