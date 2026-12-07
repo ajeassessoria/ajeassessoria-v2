@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AJE Assessoria - Contabilidade para quem move carga</title>
+<meta name="description" content="Contabilidade e assessoria para transportadoras, armazéns, terminais e agentes de carga. Santos/SP e Guaxupé/MG.">
+<link rel="icon" href="assets/logo-aje.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:#001447;color:#fff}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.palco{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;transform:scale(1.04)}
+.palco video.no-ar{opacity:1;animation:aproxima 7s linear forwards}
+@keyframes aproxima{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+.veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,71,.55) 0%,rgba(0,20,71,.12) 28%,rgba(0,20,71,.3) 55%,rgba(0,20,71,.93) 100%)}
+.topo,.miolo,.pe{position:relative;width:100%;max-width:1320px;margin:0 auto;padding-left:28px;padding-right:28px}
+.topo{padding-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.marca{display:flex;align-items:baseline;gap:8px}
+.marca b{font-size:30px;font-weight:800;letter-spacing:-1px}
+.marca span{font-size:14px;font-weight:600;color:#03a65a}
+.relogio{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;padding:10px 16px;border-radius:999px;background:rgba(0,20,71,.78);border:1px solid rgba(255,255,255,.3)}
+.relogio em{font-style:normal;color:#03a65a}
+.miolo{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding-top:40px;padding-bottom:30px}
+.hora{font-size:clamp(18px,1.9vw,28px);font-weight:800;color:#03a65a;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.fala{margin:0;max-width:1100px;font-weight:900;letter-spacing:-.035em;line-height:.95;font-size:clamp(44px,8.2vw,128px);text-shadow:0 2px 30px rgba(0,20,71,.55)}
+.fala.media{font-size:clamp(34px,5.4vw,84px);line-height:1}
+.pergunta{margin:0;max-width:900px;font-weight:800;letter-spacing:-.02em;line-height:1.06;font-size:clamp(28px,3.6vw,54px)}
+.apoio{margin:0;max-width:680px;font-size:clamp(16px,1.4vw,20px);font-weight:500;line-height:1.5;color:rgba(255,255,255,.9)}
+.entra{animation:entra .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.linha{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.chamada{font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-right:6px}
+.linha button.op{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid rgba(255,255,255,.6);background:rgba(0,20,71,.6);color:#fff;font-size:15px;font-weight:700;transition:background .2s,color .2s}
+.linha button.op:hover{background:rgba(255,255,255,.16)}
+.linha button.op[aria-pressed="true"]{background:#fff;border-color:#fff;color:#001447;font-weight:800}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:#03a65a;color:#001447;font-size:16px;font-weight:800}
+.cta:hover{filter:brightness(1.08)}
+.voltar{min-height:44px;padding:0 6px;border:0;background:none;color:#fff;font-size:14px;font-weight:700;border-bottom:2px solid #03a65a}
+.some{display:none}
+.pe{padding-bottom:10px;display:flex;gap:6px}
+.barra{flex:1;min-width:0;height:28px;padding:0;border:0;background:none;display:flex;align-items:center;cursor:pointer}
+.barra span{display:block;width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;transition:height .15s ease,background .15s ease}
+.barra:hover span,.barra:focus-visible span{height:7px;border-radius:4px;background:rgba(255,255,255,.5)}
+.barra:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+.barra i{display:block;height:100%;width:0;background:#03a65a}
+.barra.cheia i{width:100%}
+.barra.roda i{animation:enche var(--tempo) linear forwards}
+@keyframes enche{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.entra,.palco video.no-ar{animation:none}.palco video{transition:none}}
+
+.marca img{display:block;height:50px;width:auto}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;font-size:13px;font-weight:700}
+.menu a:hover{opacity:.85}
+.menu .area{padding:10px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px}
+.voltar{color:#fff}
+.faixa{height:6px;background:repeating-linear-gradient(90deg,#03a65a 0 56px,transparent 56px 104px);animation:anda 1.6s linear infinite}
+@keyframes anda{to{background-position:-104px 0}}
+.abas{display:flex;flex-wrap:wrap;gap:10px}
+.abas button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid rgba(0,20,71,.25);background:#fff;color:#001447;font-size:14px;font-weight:700}
+.abas button[aria-pressed="true"]{border-color:#001447;background:#001447;color:#fff}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.cartao{display:flex;flex-direction:column;gap:18px;padding:32px;border-radius:20px;background:#001447;color:#fff;min-height:260px}
+.cartao b{font-size:64px;font-weight:900;line-height:.9;color:#03a65a}
+.cartao strong{font-size:21px;font-weight:700;line-height:1.25}
+.cartao span{font-size:14px;font-weight:500;line-height:1.55;color:rgba(255,255,255,.78)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){.faixa{animation:none}html{scroll-behavior:auto}}
+@media (max-width:1250px){.relogio{display:none}}
+</style>
+</head>
+<body>
+<section class="palco" id="topo">
+  <video id="filmeA" muted playsinline loop preload="auto" aria-hidden="true"></video>
+  <video id="filmeB" muted playsinline loop preload="auto" aria-hidden="true"></video>
+  <div class="veu" aria-hidden="true"></div>
+
+  <header class="topo">
+    <a href="#topo" class="marca"><img src="assets/logo-aje-branca.png" alt="AJE Assessoria" width="172" height="50"></a>
+    <nav class="menu s-menu" aria-label="Principal"><a href="#operacao">Segmentos</a><a href="cbs-2027.html">CBS 2027</a><a href="plataforma.html">Plataforma</a><a href="servicos.html">Serviços</a><a href="quem-somos.html">Quem somos</a><a href="trabalhe-conosco.html">Trabalhe conosco</a><a href="contato.html">Contato</a><a href="https://ajehub.vercel.app" class="area">Área do cliente</a><span class="relogio" id="relogio"></span></nav>
+  </header>
+
+  <section class="miolo">
+    <div id="blocoFilme">
+      <div class="hora" id="hora"></div>
+      <h1 class="fala" id="fala" style="margin-top:10px"></h1>
+    </div>
+
+    <div id="blocoResposta" class="some">
+      <div class="hora" id="parada"></div>
+      <h1 class="pergunta" id="pergunta" style="margin-top:12px"></h1>
+      <p class="apoio" id="porque" style="margin-top:16px"></p>
+      <div class="linha" style="margin-top:22px">
+        <a class="cta" href="https://wa.me/5513997340110">Quero essa resposta para a minha empresa</a>
+        <a class="voltar" href="#operacao" style="display:inline-flex;align-items:center">Ver as três perguntas do meu segmento</a>
+        <button type="button" class="voltar" id="voltar">Ver o filme de novo</button>
+      </div>
+    </div>
+
+    <div class="linha" id="opcoes"><span class="chamada">O que você move?</span></div>
+  </section>
+
+  <footer class="pe" id="barras" role="group" aria-label="Cenas do filme"></footer>
+</section>
+
+<div class="faixa" aria-hidden="true"></div>
+
+<section style="background: #fff; color: #001447">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 52px; font-weight: 900; letter-spacing: -0.03em; line-height: 1">2013</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.4">ano em que começamos, já dentro do transporte</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 52px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: #03a65a">5.000+</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.4">funcionários CLT de clientes na folha todo mês</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 52px; font-weight: 900; letter-spacing: -0.03em; line-height: 1">3.000+</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.4">autônomos processados todo mês</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 52px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: #03a65a">20.000+</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.4">tarefas fiscais e contábeis entregues por mês</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 52px; font-weight: 900; letter-spacing: -0.03em; line-height: 1">2</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.4">bases: Santos (SP) e Guaxupé (MG)</span>
+</div>
+</div>
+</section>
+
+<section id="operacao" style="background: #fff; color: #001447; border-top: 1px solid rgba(0,20,71,.12)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #03875a">Sua operação</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.8vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em">Três perguntas que um contador generalista não vai te fazer.</h2>
+<p style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.55; color: rgba(0,20,71,.78)">Escolha o que a sua empresa faz. Se alguma delas ficar sem resposta, é ali que o dinheiro está saindo.</p>
+</div>
+
+<div id="abas" class="abas"></div>
+
+<div id="cartoes" class="cartoes"></div>
+<a id="linkSegmento" class="s-link" href="transportadora.html" style="align-self:flex-start">Abrir a página do segmento</a>
+
+<a href="https://wa.me/5513997340110" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #03a65a; color: #001447; font-size: 15px; font-weight: 800">Fiquei sem resposta. Quero falar com a AJE</a>
+</div>
+</section>
+
+<section id="plataforma" style="background: #001447">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #03a65a">Plataforma própria</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.8vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em">Você não liga para saber como está. Você abre e vê.</h2>
+<p style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.6; color: rgba(255,255,255,.78)">A AJE construiu a própria plataforma, dentro do escritório, para a rotina de quem transporta. Cada entrega tem um farol: verde está certo, amarelo precisa de você, vermelho a gente já está resolvendo.</p>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; font-weight: 600">
+<span style="display: flex; gap: 12px; align-items: baseline"><span style="color: #03a65a; font-weight: 900">01</span>Demonstrações e carga tributária do mês, na sua tela</span>
+<span style="display: flex; gap: 12px; align-items: baseline"><span style="color: #03a65a; font-weight: 900">02</span>Declaração de faturamento assinada sem troca de e-mail</span>
+<span style="display: flex; gap: 12px; align-items: baseline"><span style="color: #03a65a; font-weight: 900">03</span>Certidões e pendências antes de virarem problema</span>
+</div>
+</div>
+
+<div style="flex: 1 1 460px; min-width: 0; border-radius: 20px; background: #fff; color: #001447; padding: 28px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgba(0,20,71,.14)">
+<span style="font-size: 15px; font-weight: 800">[RAZÃO SOCIAL DO CLIENTE]</span>
+<span style="font-size: 12px; font-weight: 600; color: rgba(0,20,71,.7)">Competência 11/2026</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(0,20,71,.08)">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #03a65a; flex: none" aria-hidden="true"></span>
+<span style="flex: 1; font-size: 14px; font-weight: 600">Demonstrações contábeis</span>
+<span style="font-size: 12px; font-weight: 700; color: #02774a">Assinadas</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(0,20,71,.08)">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #03a65a; flex: none" aria-hidden="true"></span>
+<span style="flex: 1; font-size: 14px; font-weight: 600">Carga tributária</span>
+<span style="font-size: 12px; font-weight: 700; color: #02774a">Conferida</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(0,20,71,.08)">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #e0a100; flex: none" aria-hidden="true"></span>
+<span style="flex: 1; font-size: 14px; font-weight: 600">Extrato bancário</span>
+<span style="font-size: 12px; font-weight: 700; color: #7a5600">Falta enviar</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(0,20,71,.08)">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #03a65a; flex: none" aria-hidden="true"></span>
+<span style="flex: 1; font-size: 14px; font-weight: 600">Declaração de faturamento</span>
+<span style="font-size: 12px; font-weight: 700; color: #02774a">Pronta para assinar</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #c62828; flex: none" aria-hidden="true"></span>
+<span style="flex: 1; font-size: 14px; font-weight: 600">Certidão negativa</span>
+<span style="font-size: 12px; font-weight: 700; color: #a31f1f">Vence em 5 dias</span>
+</div>
+<span style="padding-top: 12px; font-size: 11px; font-weight: 500; color: rgba(0,20,71,.7)">Tela ilustrativa.</span>
+</div>
+</div>
+</section>
+
+<section id="rota" style="background: #fff; color: #001447">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #03875a">Como começa</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.8vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em">A rota de entrada, do primeiro contato ao acompanhamento.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px 20px 24px 0; border-top: 6px solid #03a65a">
+<span style="font-size: 13px; font-weight: 800; color: #03875a">KM 0</span>
+<span style="font-size: 20px; font-weight: 800">Diagnóstico</span>
+<span style="font-size: 14px; font-weight: 500; line-height: 1.55; color: rgba(0,20,71,.78)">Lemos seus processos, seu regime e seus números como estão hoje.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px 20px 24px 0; border-top: 6px solid #001447">
+<span style="font-size: 13px; font-weight: 800; color: #03875a">KM 1</span>
+<span style="font-size: 20px; font-weight: 800">Planejamento</span>
+<span style="font-size: 14px; font-weight: 500; line-height: 1.55; color: rgba(0,20,71,.78)">Contábil e tributário, com a conta da CBS já dentro.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px 20px 24px 0; border-top: 6px solid #03a65a">
+<span style="font-size: 13px; font-weight: 800; color: #03875a">KM 2</span>
+<span style="font-size: 20px; font-weight: 800">Implantação</span>
+<span style="font-size: 14px; font-weight: 500; line-height: 1.55; color: rgba(0,20,71,.78)">Sistemas ligados, rotinas montadas e a plataforma liberada para você.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px 20px 24px 0; border-top: 6px solid #001447">
+<span style="font-size: 13px; font-weight: 800; color: #03875a">KM 3</span>
+<span style="font-size: 20px; font-weight: 800">Acompanhamento</span>
+<span style="font-size: 14px; font-weight: 500; line-height: 1.55; color: rgba(0,20,71,.78)">Relatórios gerenciais todo mês, com o farol de cada entrega.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px 20px 24px 0; border-top: 6px solid #03a65a">
+<span style="font-size: 13px; font-weight: 800; color: #03875a">KM 4</span>
+<span style="font-size: 20px; font-weight: 800">Revisão</span>
+<span style="font-size: 14px; font-weight: 500; line-height: 1.55; color: rgba(0,20,71,.78)">Revisões periódicas e suporte consultivo, sem esperar o problema.</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #03a65a; color: #001447">
+<div style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; max-width: 1040px; font-size: clamp(36px, 6vw, 92px); font-weight: 900; line-height: .98; letter-spacing: -0.03em">Sua carga não espera. Seu contador também não deveria.</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="https://wa.me/5513997340110" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 36px; border-radius: 999px; background: #001447; color: #fff; font-size: 17px; font-weight: 800">Falar com um especialista em transporte</a>
+<span style="font-size: 16px; font-weight: 700">WhatsApp (13) 99734-0110</span>
+</div>
+</div>
+</section>
+
+<footer class="s-rodape">
+  <div class="s-faixa s-rodape-grade">
+    <div>
+      <img src="assets/logo-aje-branca.png" alt="AJE Assessoria" width="150" height="44">
+      <p>Av. Ana Costa, 146, 16º andar, sala 1604<br>Vila Mathias, Santos/SP<br>Filial em Guaxupé/MG</p>
+      <p>Segunda a sexta, das 8h às 17h30<br>Estacionamento no local</p>
+    </div>
+    <div><strong>Segmentos</strong><a href="transportadora.html">Transporte rodoviário de cargas</a><a href="armazem-terminal.html">Armazém geral e terminal</a><a href="agenciamento.html">Agenciamento de carga e marítimo</a><a href="holding.html">Holding</a></div>
+    <div><strong>O escritório</strong><a href="index.html">Início</a><a href="cbs-2027.html">CBS 2027</a><a href="plataforma.html">Plataforma</a><a href="servicos.html">Serviços</a><a href="quem-somos.html">Quem somos</a><a href="trabalhe-conosco.html">Trabalhe conosco</a><a href="contato.html">Contato</a></div>
+    <div><strong>Fale com a AJE</strong>
+      <a href="https://wa.me/5513997340110">Comercial: (13) 99734-0110</a>
+      <a href="https://wa.me/5513997314676">Atendimento: (13) 99731-4676</a>
+      <a href="mailto:contato@ajeassessoria.com.br">contato@ajeassessoria.com.br</a>
+      <a href="https://www.instagram.com/ajeassessoria/">Instagram</a>
+      <a href="https://www.linkedin.com/company/aje-assessoria/">LinkedIn</a>
+      <a href="https://www.facebook.com/ajeassessoria/">Facebook</a>
+    </div>
+  </div>
+  <div class="s-faixa s-rodape-fim">
+    <span class="s-pilares"><b>Qualidade</b><i>Logística</i><b>Liderança</b><i>Eficiência</i></span>
+    <span>© 2026 AJE Assessoria · <a href="https://ajeassessoria.com.br/politica-de-privacidade/">Política de privacidade</a></span>
+  </div>
+</footer>
+
+<script>
+// Secao "Sua operacao": tres perguntas por segmento. A escolha feita no filme ja seleciona a aba.
+var SEGMENTOS = {
+  trc: { nome: 'Transporte rodoviário de cargas', perguntas: [
+    ['Crédito de ICMS normal ou crédito outorgado: quem fez a conta dos dois para a sua frota?', 'A opção que parece automática nem sempre é a que deixa mais margem.'],
+    ['O CIOT, o piso mínimo do frete e o vale-pedágio do seu TAC batem com o que está na contabilidade?', 'Contratação de autônomo tem reflexo fiscal e contábil. Quando não bate, o risco é seu.'],
+    ['Presumido ou Real: a escolha deste ano foi feita com os seus números ou por costume?', 'No transporte, o regime muda o crédito e o resultado.'] ] },
+  arm: { nome: 'Armazém geral e terminal', perguntas: [
+    ['Você sabe quanto da sua receita vira margem depois dos tributos, por tipo de serviço?', 'Armazenagem, movimentação e serviços acessórios não pesam igual.'],
+    ['Quais custos da sua operação vão gerar crédito de CBS a partir de 2027?', 'O crédito muda de regra. Quem mapear antes negocia preço antes.'],
+    ['Seu fechamento mensal chega a tempo de você decidir alguma coisa com ele?', 'Demonstração que chega atrasada é só arquivo.'] ] },
+  age: { nome: 'Agenciamento de carga e marítimo', perguntas: [
+    ['O que é receita sua e o que é valor de terceiros passando pela sua conta está separado na contabilidade?', 'Misturar os dois distorce o faturamento e o tributo.'],
+    ['Sua declaração de faturamento sai no mesmo dia em que o banco ou o cliente pede?', 'Na AJE ela sai da plataforma, assinada.'],
+    ['Alguém já simulou a CBS sobre a sua operação, linha por linha?', 'Agenciamento tem particularidades que a conta genérica não enxerga.'] ] },
+  hol: { nome: 'Holding', perguntas: [
+    ['A distribuição de lucros deste mês foi informada e conferida antes de sair?', 'Na AJE essa pergunta é feita a cada cliente, todo mês.'],
+    ['Sua holding de imóveis próprios já sabe como fica a locação com a reforma?', 'Locação tem tratamento próprio. Vale simular antes de renovar contrato.'],
+    ['As demonstrações das empresas do grupo conversam entre si?', 'Participação sem consolidação esconde resultado.'] ] }
+};
+var ORDEM_ESCOLHAS = ['trc', 'arm', 'age', 'hol']; // mesma ordem dos botoes do filme
+var abaAtiva = 'trc';
+function desenharAbas() {
+  var abas = document.getElementById('abas'), cartoes = document.getElementById('cartoes');
+  abas.textContent = ''; cartoes.textContent = '';
+  Object.keys(SEGMENTOS).forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = SEGMENTOS[k].nome;
+    b.setAttribute('aria-pressed', k === abaAtiva ? 'true' : 'false');
+    b.addEventListener('click', function () { abaAtiva = k; desenharAbas(); });
+    abas.appendChild(b);
+  });
+  var paginas = { trc: 'transportadora.html', arm: 'armazem-terminal.html', age: 'agenciamento.html', hol: 'holding.html' };
+  var ls = document.getElementById('linkSegmento');
+  if (ls) { ls.href = paginas[abaAtiva]; ls.textContent = 'Abrir a página de ' + SEGMENTOS[abaAtiva].nome; }
+  SEGMENTOS[abaAtiva].perguntas.forEach(function (p, i) {
+    var c = document.createElement('div'); c.className = 'cartao';
+    var n = document.createElement('b'); n.textContent = '0' + (i + 1);
+    var t = document.createElement('strong'); t.textContent = p[0];
+    var s = document.createElement('span'); s.textContent = p[1];
+    c.appendChild(n); c.appendChild(t); c.appendChild(s); cartoes.appendChild(c);
+  });
+}
+desenharAbas();
+
+// O filme: um dia de quem move carga, das 3h da manhã às 23h.
+// Para trocar um trecho, basta trocar o endereço em "filme". "inicio" é o segundo em que o trecho começa.
+var P = 'https://videos.pexels.com/video-files/';
+var FILME = [
+  { hora: '03:00', fala: 'O porto não dorme.',        filme: P + '35907910/15231512_1280_720_25fps.mp4', inicio: 4 },
+  { hora: '04:30', fala: 'A carga não espera.',       filme: P + '35907894/15231570_1280_720_25fps.mp4', inicio: 3 },
+  { hora: '08:00', fala: 'O navio não atrasa.',       filme: P + '26893760/12028866_1280_720_24fps.mp4', inicio: 2 },
+  { hora: '10:30', fala: 'O terminal não folga.',     filme: P + '29904000/12836286_1280_720_60fps.mp4', inicio: 3 },
+  { hora: '13:00', fala: 'A serra não dá trégua.',       filme: P + '17615358/17615358-hd_1280_720_30fps.mp4', inicio: 0 },
+  { hora: '17:30', fala: 'A estrada não acaba.',      filme: P + '4210765/4210765-hd_1280_720_24fps.mp4', inicio: 2 },
+  { hora: '18:10', fala: 'O caminhão não encosta.',   filme: P + '12421166/12421166-hd_1280_720_30fps.mp4', inicio: 0 },
+  { hora: '19:00', fala: 'O guindaste não para.',     filme: P + '4499159/4499159-hd_1280_720_30fps.mp4', inicio: 1 },
+  { hora: '23:00', fala: 'E a sua contabilidade, acompanha esse ritmo?', media: true, longa: true,
+                                                      filme: P + '31750578/13527288_1280_720_25fps.mp4', inicio: 1 }
+];
+// As escolhas: cada uma aponta para um trecho do filme (pelo número da cena, começando em 0).
+var ESCOLHAS = [
+  { nome: 'Transportadora', cena: 5, parada: 'Na estrada',
+    pergunta: 'Crédito de ICMS normal ou crédito outorgado: quem fez a conta dos dois para a sua frota?',
+    porque: 'A opção que parece automática nem sempre é a que deixa mais margem.' },
+  { nome: 'Armazém ou terminal', cena: 8, parada: 'No pátio',
+    pergunta: 'Quais custos da sua operação vão gerar crédito de CBS a partir de 2027?',
+    porque: 'O crédito muda de regra. Quem mapear antes negocia preço antes.' },
+  { nome: 'Agenciamento de carga', cena: 2, parada: 'No navio',
+    pergunta: 'O que é receita sua e o que é valor de terceiros está separado na sua contabilidade?',
+    porque: 'Misturar os dois distorce o faturamento e o tributo.' },
+  { nome: 'Holding', cena: 1, parada: 'No grupo',
+    pergunta: 'As demonstrações das empresas do grupo conversam entre si?',
+    porque: 'Participação sem consolidação esconde resultado.' }
+];
+var TEMPO = 3400, TEMPO_LONGO = 6000;
+
+var filmes = [document.getElementById('filmeA'), document.getElementById('filmeB')];
+var noAr = 0, cenaAtual = -1, escolhida = null, relogioFilme = null;
+var elOpcoes = document.getElementById('opcoes'), elBarras = document.getElementById('barras');
+
+ESCOLHAS.forEach(function (e, i) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'op'; b.textContent = e.nome;
+  b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', function () { escolher(i); });
+  elOpcoes.appendChild(b);
+});
+// Cada trecho da barra e um botao: o visitante vai para a cena que quiser ou volta nela.
+FILME.forEach(function (cena, i) {
+  var barra = document.createElement('button');
+  barra.type = 'button';
+  barra.className = 'barra';
+  barra.title = cena.hora + ' - ' + cena.fala;
+  barra.setAttribute('aria-label', 'Ir para a cena das ' + cena.hora + ': ' + cena.fala);
+  var trilho = document.createElement('span');
+  trilho.appendChild(document.createElement('i'));
+  barra.appendChild(trilho);
+  barra.addEventListener('click', function () { irParaCena(i); });
+  elBarras.appendChild(barra);
+});
+
+function carregar(el, n) {
+  if (el.dataset.cena === String(n)) return;
+  el.dataset.cena = String(n);
+  el.onloadedmetadata = function () { try { el.currentTime = FILME[n].inicio || 0; } catch (e) {} };
+  el.src = FILME[n].filme;
+  el.load();
+}
+
+function porNoAr(n) {
+  cenaAtual = n;
+  var entra = filmes[1 - noAr], sai = filmes[noAr];
+  carregar(entra, n);
+  var p = entra.play();
+  if (p && p.catch) p.catch(function () {});
+  entra.classList.remove('no-ar');
+  void entra.offsetWidth;
+  entra.classList.add('no-ar');
+  sai.classList.remove('no-ar');
+  noAr = 1 - noAr;
+  setTimeout(function () {
+    sai.pause();
+    if (escolhida === null) carregar(sai, (n + 1) % FILME.length); // adianta o próximo trecho
+  }, 1000);
+}
+
+function mostrarCena(n) {
+  var cena = FILME[n];
+  porNoAr(n);
+  var hora = document.getElementById('hora'), fala = document.getElementById('fala');
+  hora.textContent = cena.hora;
+  fala.textContent = cena.fala;
+  fala.className = 'fala' + (cena.media ? ' media' : '');
+  [hora, fala].forEach(function (el) { el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra'); });
+  var tempo = cena.longa ? TEMPO_LONGO : TEMPO;
+  Array.prototype.forEach.call(elBarras.children, function (barra, i) {
+    barra.style.setProperty('--tempo', tempo + 'ms');
+    barra.className = 'barra' + (i < n ? ' cheia' : (i === n ? ' roda' : ''));
+  });
+  clearTimeout(relogioFilme);
+  relogioFilme = setTimeout(function () { mostrarCena((n + 1) % FILME.length); }, tempo);
+}
+
+function escolher(i) {
+  escolhida = i;
+  abaAtiva = ORDEM_ESCOLHAS[i]; desenharAbas();
+  clearTimeout(relogioFilme);
+  var e = ESCOLHAS[i];
+  porNoAr(e.cena);
+  document.getElementById('blocoFilme').classList.add('some');
+  var bloco = document.getElementById('blocoResposta');
+  bloco.classList.remove('some', 'entra'); void bloco.offsetWidth; bloco.classList.add('entra');
+  document.getElementById('parada').textContent = e.parada;
+  document.getElementById('pergunta').textContent = e.pergunta;
+  document.getElementById('porque').textContent = e.porque;
+  Array.prototype.forEach.call(elOpcoes.querySelectorAll('button'), function (b, n) {
+    b.setAttribute('aria-pressed', n === i ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(elBarras.children, function (barra) { barra.className = 'barra'; });
+}
+
+function irParaCena(n) {
+  escolhida = null;
+  document.getElementById('blocoResposta').classList.add('some');
+  document.getElementById('blocoFilme').classList.remove('some');
+  Array.prototype.forEach.call(elOpcoes.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+  mostrarCena(n);
+}
+document.getElementById('voltar').addEventListener('click', function () { irParaCena(0); });
+
+function dois(n) { return String(n).padStart(2, '0'); }
+function atualizarRelogio() {
+  var falta = new Date(2027, 0, 1, 0, 0, 0).getTime() - Date.now();
+  var abs = Math.abs(falta), dias = Math.floor(abs / 86400000);
+  var resto = dois(Math.floor((abs % 86400000) / 3600000)) + 'h ' + dois(Math.floor((abs % 3600000) / 60000)) + 'min ' + dois(Math.floor((abs % 60000) / 1000)) + 's';
+  document.getElementById('relogio').innerHTML = falta > 0
+    ? 'CBS em <em>' + dias + ' dias</em> ' + resto
+    : 'CBS valendo há <em>' + dias + ' dias</em>';
+}
+
+atualizarRelogio();
+setInterval(atualizarRelogio, 1000);
+mostrarCena(0);
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

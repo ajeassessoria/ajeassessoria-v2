@@ -26,6 +26,26 @@
       setTimeout(function () { i = (i + 1) % palavras.length; alvoTxt.textContent = palavras[i]; el.classList.remove('s-sai'); }, 380);
     }, 2200);
   });
+  // Blocos que surgem ao rolar. A classe so entra por script: sem script, tudo aparece normalmente.
+  var blocos = document.querySelectorAll('.s-claro > .s-faixa, .s-escuro-sec > .s-faixa, .s-chamada > .s-faixa, [data-surge]');
+  if ('IntersectionObserver' in window && blocos.length) {
+    var olho = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('s-visivel'); olho.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    Array.prototype.forEach.call(blocos, function (b) { b.classList.add('s-surge'); olho.observe(b); });
+  }
+  // Ponto que acompanha o mouse e cresce sobre o que e clicavel (so em tela com mouse).
+  if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var c = document.createElement('div'); c.className = 's-cursor'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    var cx = 0, cy = 0, tx = 0, ty = 0, rodando = false;
+    function passo() { cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22; c.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) requestAnimationFrame(passo); else rodando = false; }
+    document.addEventListener('mousemove', function (e) {
+      tx = e.clientX; ty = e.clientY; c.classList.add('s-ativo');
+      c.classList.toggle('s-cresce', !!(e.target.closest && e.target.closest('a,button,[data-cursor]')));
+      if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { c.classList.remove('s-ativo'); });
+  }
   var alvo = new Date(2027, 0, 1).getTime();
   function conta() {
     var falta = alvo - Date.now();
