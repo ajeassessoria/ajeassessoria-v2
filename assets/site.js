@@ -1,5 +1,30 @@
 // Comportamentos comuns: menu no celular, ponto de partida dos filmes e contagem para a CBS.
 (function () {
+  // Tema pela hora de quem visita, com um seletor discreto para ver as tres versoes.
+  var raiz = document.documentElement;
+  function temaDaHora() { var h = new Date().getHours(); return h >= 5 && h < 12 ? 'manha' : (h < 18 && h >= 12 ? 'tarde' : 'noite'); }
+  function escolhaGuardada() { try { return localStorage.getItem('aje-tema') || 'auto'; } catch (e) { return 'auto'; } }
+  function aplicarTema(escolha) {
+    var t = escolha === 'auto' ? temaDaHora() : escolha;
+    raiz.setAttribute('data-tema', t);
+    var logo = t === 'noite' ? 'assets/logo-aje-branca.png' : 'assets/logo-aje.png';
+    Array.prototype.forEach.call(document.querySelectorAll('.s-marca img, .s-rodape-grade img, .pre img'), function (i) { if (i.getAttribute('src') !== logo) i.setAttribute('src', logo); });
+    try { window.dispatchEvent(new CustomEvent('aje-tema', { detail: t })); } catch (e) {}
+  }
+  var escolhaTema = escolhaGuardada();
+  aplicarTema(escolhaTema);
+  setInterval(function () { if (escolhaTema === 'auto') aplicarTema('auto'); }, 60000);
+  var caixaTema = document.createElement('div'); caixaTema.className = 's-tema'; caixaTema.setAttribute('role', 'group'); caixaTema.setAttribute('aria-label', 'Tema do site');
+  [['auto', 'Auto'], ['manha', 'Manhã'], ['tarde', 'Tarde'], ['noite', 'Noite']].forEach(function (o) {
+    var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = o[1]; bt.setAttribute('aria-pressed', escolhaTema === o[0] ? 'true' : 'false');
+    bt.addEventListener('click', function () {
+      escolhaTema = o[0]; try { localStorage.setItem('aje-tema', o[0]); } catch (e) {}
+      Array.prototype.forEach.call(caixaTema.children, function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); });
+      aplicarTema(escolhaTema);
+    });
+    caixaTema.appendChild(bt);
+  });
+  document.body.appendChild(caixaTema);
   var menu = document.querySelector('.s-menu');
   if (menu) {
     var b = document.createElement('button');

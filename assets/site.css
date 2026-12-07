@@ -1,12 +1,19 @@
 /* AJE Assessoria - site v3 (06/12/2026). Visual slim: papel claro, tinta azul-marinho, verde so como detalhe.
    Fonte unica: Montserrat em pesos leves. Prefixo s- nas classes comuns. */
 :root{
-  --papel:#f6f5f1; --papel2:#eeece6; --branco:#fff;
+  --marinho:#001447; --painel:#001447;
+  --papel:#f1f4f2; --papel2:#e6ebe7; --branco:#fff;
   --tinta:#001447; --tinta2:#4d5675; --tinta3:#8a90a6;
   --linha:rgba(0,20,71,.14); --linha2:rgba(0,20,71,.08);
   --verde:#03a65a; --verde2:#027a43;
   --raio:26px;
 }
+/* O tema acompanha a hora de quem visita: manha (5h as 12h), tarde (12h as 18h) e noite (18h as 5h). */
+html[data-tema=manha]{--papel:#f1f4f2;--papel2:#e6ebe7}
+html[data-tema=tarde]{--papel:#f6f1e7;--papel2:#eee5d5}
+html[data-tema=noite]{--papel:#000b26;--papel2:#03143c;--branco:#071b4a;--painel:#0a2360;--tinta:#eef1f8;--tinta2:#aeb7d2;--tinta3:#7781a4;--linha:rgba(255,255,255,.18);--linha2:rgba(255,255,255,.1);--verde:#1fd17f;--verde2:#4be29a}
+html{transition:background-color .8s ease}
+body{transition:background-color .8s ease,color .8s ease}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0}
@@ -38,7 +45,7 @@ main{display:block}
 
 /* ---------- abertura das paginas internas ---------- */
 .s-heroi{position:relative;padding:clamp(48px,8vw,120px) 0 clamp(48px,6vw,88px)}
-.s-heroi.s-com-filme{margin:0 clamp(10px,1.4vw,20px);border-radius:var(--raio);overflow:hidden;min-height:78vh;display:flex;align-items:flex-end;color:#fff;background:var(--tinta);padding-bottom:clamp(36px,5vw,72px)}
+.s-heroi.s-com-filme{margin:0 clamp(10px,1.4vw,20px);border-radius:var(--raio);overflow:hidden;min-height:78vh;display:flex;align-items:flex-end;color:#fff;background:var(--marinho);padding-bottom:clamp(36px,5vw,72px)}
 .s-filme{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .s-veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,12,40,.18) 0%,rgba(0,12,40,.12) 40%,rgba(0,12,40,.72) 100%)}
 .s-heroi-texto{position:relative;display:flex;flex-direction:column;gap:26px;align-items:flex-start}
@@ -58,7 +65,7 @@ main{display:block}
 .s-botao::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--verde);transition:transform .3s ease}
 .s-botao:hover{transform:translateY(-2px)}
 .s-botao:hover::after{transform:scale(1.8)}
-.s-heroi.s-com-filme .s-botao{background:#fff;color:var(--tinta)}
+.s-heroi.s-com-filme .s-botao{background:#fff;color:var(--marinho)}
 .s-botao.s-escuro{background:var(--tinta);color:var(--papel)}
 .s-link{display:inline-block;font-size:13px;font-weight:500;color:var(--tinta);border-bottom:1px solid var(--tinta);padding-bottom:3px;transition:color .25s ease,border-color .25s ease}
 .s-link:hover{color:var(--verde2);border-color:var(--verde2)}
@@ -126,7 +133,7 @@ h3{margin:0;font-size:20px;font-weight:500;line-height:1.25;letter-spacing:-.01e
 .s-dias-rotulo i{font-style:normal;font-weight:400;font-size:12px;color:var(--tinta3);font-variant-numeric:tabular-nums;letter-spacing:.06em}
 
 /* o unico objeto escuro do site: a tela da plataforma */
-.s-painel{width:100%;border-radius:var(--raio);background:var(--tinta);color:#fff;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;box-shadow:0 40px 90px rgba(0,20,71,.22)}
+.s-painel{width:100%;border-radius:var(--raio);background:var(--painel);color:#fff;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;box-shadow:0 40px 90px rgba(0,20,71,.22)}
 .s-painel-topo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-bottom:18px;font-size:12px;font-weight:500;letter-spacing:.08em}
 .s-painel-topo span{color:rgba(255,255,255,.6);font-weight:400}
 .s-painel-linha{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px;font-weight:400}
@@ -174,6 +181,7 @@ h3{margin:0;font-size:20px;font-weight:500;line-height:1.25;letter-spacing:-.01e
 .s-surge{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .s-surge.s-visivel{opacity:1;transform:none}
 .s-cursor{position:fixed;left:0;top:0;z-index:90;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--verde);pointer-events:none;opacity:0;transition:opacity .3s ease,width .3s ease,height .3s ease,margin .3s ease,background .3s ease;mix-blend-mode:multiply}
+html[data-tema=noite] .s-cursor{mix-blend-mode:screen}
 .s-cursor.s-ativo{opacity:1}
 .s-cursor.s-cresce{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(3,166,90,.28)}
 @media (hover:none),(pointer:coarse){.s-cursor{display:none}}
@@ -195,3 +203,10 @@ h3{margin:0;font-size:20px;font-weight:500;line-height:1.25;letter-spacing:-.01e
   .s-gira>span{transition:none}
 }
 .s-duas>.s-painel{align-items:stretch}
+
+.s-gira-linha{display:inline;color:var(--verde2);font-weight:500}
+/* seletor de tema: discreto, no canto, para a equipe ver as tres versoes */
+.s-tema{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--papel) 82%,transparent);border:1px solid var(--linha);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:11px;font-weight:500}
+.s-tema button{border:0;background:none;color:var(--tinta2);padding:7px 12px;border-radius:999px;cursor:pointer;letter-spacing:.04em}
+.s-tema button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+@media (max-width:600px){.s-tema{left:10px;bottom:10px}.s-tema button{padding:6px 9px}}
