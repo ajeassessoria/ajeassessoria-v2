@@ -44,8 +44,11 @@ button{font-family:inherit;cursor:pointer}
 .cta:hover{filter:brightness(1.08)}
 .voltar{min-height:44px;padding:0 6px;border:0;background:none;color:#fff;font-size:14px;font-weight:700;border-bottom:2px solid #03a65a}
 .some{display:none}
-.pe{padding-bottom:22px;display:flex;gap:6px}
-.barra{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.pe{padding-bottom:10px;display:flex;gap:6px}
+.barra{flex:1;min-width:0;height:28px;padding:0;border:0;background:none;display:flex;align-items:center;cursor:pointer}
+.barra span{display:block;width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;transition:height .15s ease,background .15s ease}
+.barra:hover span,.barra:focus-visible span{height:7px;border-radius:4px;background:rgba(255,255,255,.5)}
+.barra:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
 .barra i{display:block;height:100%;width:0;background:#03a65a}
 .barra.cheia i{width:100%}
 .barra.roda i{animation:enche var(--tempo) linear forwards}
@@ -103,7 +106,7 @@ html{scroll-behavior:smooth}
     <div class="linha" id="opcoes"><span class="chamada">O que você move?</span></div>
   </section>
 
-  <footer class="pe" id="barras" aria-hidden="true"></footer>
+  <footer class="pe" id="barras" role="group" aria-label="Cenas do filme"></footer>
 </section>
 
 <div class="faixa" aria-hidden="true"></div>
@@ -356,10 +359,17 @@ ESCOLHAS.forEach(function (e, i) {
   b.addEventListener('click', function () { escolher(i); });
   elOpcoes.appendChild(b);
 });
-FILME.forEach(function () {
-  var barra = document.createElement('div');
+// Cada trecho da barra e um botao: o visitante vai para a cena que quiser ou volta nela.
+FILME.forEach(function (cena, i) {
+  var barra = document.createElement('button');
+  barra.type = 'button';
   barra.className = 'barra';
-  barra.appendChild(document.createElement('i'));
+  barra.title = cena.hora + ' - ' + cena.fala;
+  barra.setAttribute('aria-label', 'Ir para a cena das ' + cena.hora + ': ' + cena.fala);
+  var trilho = document.createElement('span');
+  trilho.appendChild(document.createElement('i'));
+  barra.appendChild(trilho);
+  barra.addEventListener('click', function () { irParaCena(i); });
   elBarras.appendChild(barra);
 });
 
@@ -423,13 +433,14 @@ function escolher(i) {
   Array.prototype.forEach.call(elBarras.children, function (barra) { barra.className = 'barra'; });
 }
 
-document.getElementById('voltar').addEventListener('click', function () {
+function irParaCena(n) {
   escolhida = null;
   document.getElementById('blocoResposta').classList.add('some');
   document.getElementById('blocoFilme').classList.remove('some');
   Array.prototype.forEach.call(elOpcoes.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', 'false'); });
-  mostrarCena(0);
-});
+  mostrarCena(n);
+}
+document.getElementById('voltar').addEventListener('click', function () { irParaCena(0); });
 
 function dois(n) { return String(n).padStart(2, '0'); }
 function atualizarRelogio() {
