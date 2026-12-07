@@ -17,6 +17,15 @@
     v.addEventListener('loadedmetadata', function () { try { v.currentTime = t; } catch (e) {} });
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   });
+  // Palavra que alterna no titulo (ex.: logistica, transporte, armazem, terminal, holding).
+  Array.prototype.forEach.call(document.querySelectorAll('[data-gira]'), function (el) {
+    var palavras = el.getAttribute('data-gira').split('|'), alvoTxt = el.querySelector('span'), i = 0;
+    if (palavras.length < 2 || !alvoTxt) return;
+    setInterval(function () {
+      el.classList.add('s-sai');
+      setTimeout(function () { i = (i + 1) % palavras.length; alvoTxt.textContent = palavras[i]; el.classList.remove('s-sai'); }, 380);
+    }, 2200);
+  });
   var alvo = new Date(2027, 0, 1).getTime();
   function conta() {
     var falta = alvo - Date.now();
